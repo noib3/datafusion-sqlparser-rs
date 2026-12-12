@@ -255,6 +255,11 @@ impl Dialect for SQLiteDialect {
         true
     }
 
+    /// See <https://www.sqlite.org/syntax/join-clause.html>
+    fn supports_cross_join_constraint(&self) -> bool {
+        true
+    }
+
     fn supports_aggregate_order_by_with_empty_args(&self) -> bool {
         true
     }

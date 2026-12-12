@@ -2406,3 +2406,12 @@ fn parse_negated_glob_and_match() {
     }
     sqlite().verified_stmt("CREATE INDEX i ON t(id) WHERE id NOT GLOB 'h-*'");
 }
+
+#[test]
+fn parse_cross_join_constraint() {
+    sqlite().verified_stmt("SELECT * FROM t1 CROSS JOIN t2 ON t1.a = t2.b");
+    sqlite().verified_stmt("SELECT * FROM t1 CROSS JOIN t2 USING(a)");
+    sqlite()
+        .parse_sql_statements("SELECT * FROM t1 CROSS JOIN t2 ON")
+        .unwrap_err();
+}
